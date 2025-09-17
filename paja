@@ -1,0 +1,208 @@
+PALINDROM
+package drugizad;
+import java.util.Scanner;
+
+/*
+Napisite program koji proverava da li je zadati string palindrom.
+ program od korisnika trazi da unese zeljeni string a zatim proverava da li je zadati string palindrom.
+  ignorisati razmake i velika/mala slova. Na kraju program ispisuje odgovarajucu poruku String je palindrom ili nije
+ */
+public class vezbanje4 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Unesite rec:");
+            String rec = input.nextLine();
+
+            String cist = rec.replaceAll("\\s+", "").toLowerCase();
+
+            String obrnuto = new StringBuilder(cist).reverse().toString();
+
+            if(cist.equals(obrnuto)){
+                System.out.println("String je palindrom");
+            } else{
+                System.out.println("String nije palindrom");
+            }
+
+        input.close();
+    }
+}
+
+
+FAKTORIJAL
+package drugizad;
+import java.util.Scanner;
+public class faktorijel {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Unesite broj:");
+        int n = input.nextInt();
+
+        long faktorijel = 1;
+        for(int i = 1; i <= n; i++){
+            faktorijel *= i;
+        }
+
+        System.out.println("Faktorijel broja : " + n + " Iznosi : " + faktorijel);
+
+    }
+}
+
+
+
+RAD S NIZOVIMA
+package nizovi;
+import java.util.Scanner;
+
+public class vezbanjeniz {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Unesite broj elemenata niza: ");
+        int n = input.nextInt();
+
+        int[] niz = new int[n];
+        for (int i = 0; i < n; i++) {
+            System.out.print("Unesite " + (i + 1) + ". element niza: ");
+            niz[i] = input.nextInt();
+        }
+
+        // 1) Ispis redosledom
+        System.out.print("Uneti niz je: ");
+        for (int i = 0; i < n; i++) {
+            System.out.print(niz[i] + (i < n - 1 ? "," : ""));
+        }
+        System.out.println();
+
+        // 2) Ispis unazad
+        System.out.print("Ispis niza unazad: ");
+        for (int i = n - 1; i >= 0; i--) {
+            System.out.print(niz[i] + (i > 0 ? "," : ""));
+        }
+        System.out.println();
+
+        // 3) Parni / neparni, suma, min, max (sve u jednoj petlji)
+        int brojParnih = 0;
+        int brojNeparnih = 0;
+        int suma = 0;
+        int min = niz[0];
+        int max = niz[0];
+
+        for (int i = 0; i < n; i++) {
+            int x = niz[i];
+            if (x % 2 == 0) brojParnih++;
+            else brojNeparnih++;
+
+            suma += x;
+            if (x < min) min = x;
+            if (x > max) max = x;
+        }
+
+        System.out.println("Broj parnih brojeva je: " + brojParnih);
+        System.out.println("Broj neparnih brojeva je: " + brojNeparnih);
+        System.out.println("Suma brojeva je: " + suma);
+        System.out.println("Najmanji broj u nizu je: " + min);
+        System.out.println("Najveci broj u nizu je: " + max);
+
+        input.close();
+    }
+}
+NIZOVI I GRUPE
+import java.util.Scanner;
+
+public class Zadatak2_Grupisanje {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // 1) Unos niza
+        System.out.print("Unesite broj elemenata niza: ");
+        int n = sc.nextInt();
+
+        int[] a = new int[n];
+        for (int i = 0; i < n; i++) {
+            System.out.print("Unesite " + (i + 1) + ". element: ");
+            a[i] = sc.nextInt();
+        }
+
+        // 2) Prvi prolaz – izbroji koliko elemenata ide u koju grupu
+        int cntParni = 0, cntNeparni = 0, cntDeljivi3 = 0;
+        for (int x : a) {
+            if (x % 2 == 0) cntParni++;
+            else cntNeparni++;
+            if (x % 3 == 0) cntDeljivi3++;
+        }
+
+        // 3) Napravi tri niza tačne veličine
+        int[] parni = new int[cntParni];
+        int[] neparni = new int[cntNeparni];
+        int[] deljivi3 = new int[cntDeljivi3];
+
+        // 4) Drugi prolaz – popuni grupe
+        int ip = 0, in = 0, id3 = 0;
+        for (int x : a) {
+            if (x % 2 == 0) parni[ip++] = x;
+            else neparni[in++] = x;
+            if (x % 3 == 0) deljivi3[id3++] = x;
+        }
+
+        // 5) Ispis
+        System.out.print("Parni: ");
+        stampaj(parni);
+
+        System.out.print("Neparni: ");
+        stampaj(neparni);
+
+        System.out.print("Deljivi sa 3: ");
+        stampaj(deljivi3);
+
+        sc.close();
+    }
+
+    private static void stampaj(int[] niz) {
+        for (int i = 0; i < niz.length; i++) {
+            System.out.print(niz[i]);
+            if (i < niz.length - 1) System.out.print(" ");
+        }
+        System.out.println();
+    }
+}
+LISTE I GRUPE
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Zadatak2_GrupisanjeListe {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // 1) Unos niza (listu svih brojeva)
+        System.out.print("Unesite broj elemenata niza: ");
+        int n = sc.nextInt();
+
+        List<Integer> ulaz = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            System.out.print("Unesite " + (i + 1) + ". element: ");
+            ulaz.add(sc.nextInt());
+        }
+
+        // 2) Pravimo tri liste: parni, neparni, deljivi sa 3
+        List<Integer> parni = new ArrayList<>();
+        List<Integer> neparni = new ArrayList<>();
+        List<Integer> deljivi3 = new ArrayList<>();
+
+        for (int x : ulaz) {
+            if (x % 2 == 0) parni.add(x);
+            else neparni.add(x);
+
+            if (x % 3 == 0) deljivi3.add(x);
+        }
+
+        // 3) Ispis
+        System.out.println("Parni: " + parni);
+        System.out.println("Neparni: " + neparni);
+        System.out.println("Deljivi sa 3: " + deljivi3);
+
+        sc.close();
+    }
+}
