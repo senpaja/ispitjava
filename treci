@@ -1,0 +1,130 @@
+TRECI ZAD
+
+package treci;
+
+public class Student {
+    private String ime;
+    private String prezime;
+    private double prosek;
+    private int indeks;
+
+    public Student(String ime, String prezime, double prosek, int indeks) throws ProsekNijeValidan {
+        if (prosek < 6 || prosek > 10) {
+            throw new ProsekNijeValidan("Prosek mora biti između 6 i 10!");
+        }
+        this.ime = ime;
+        this.prezime = prezime;
+        this.prosek = prosek;
+        this.indeks = indeks;
+    }
+
+    public String getIme() { return ime; }
+    public String getPrezime() { return prezime; }
+    public double getProsek() { return prosek; }
+    public int getIndeks() { return indeks; }
+
+    @Override
+    public String toString() {
+        return indeks + ": " + prezime + " – " + ime + " (" + prosek + ")";
+    }
+}
+
+package treci;
+
+import java.io.*;
+import java.util.*;
+
+class BazaStudenata {
+    private final List<Student> studenti = new ArrayList<>();
+
+    public void dodajStudenta(Student s) {
+        studenti.add(s);
+    }
+
+    public void sacuvajUFajl(String nazivFajla) throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(nazivFajla))) {
+            for (Student s : studenti) {
+                writer.write(s.getIndeks() + "," + s.getPrezime() + "," + s.getIme() + "," + s.getProsek());
+                writer.newLine();
+            }
+        }
+    }
+
+    public void ucitajIzFajla(String nazivFajla) throws IOException, ProsekNijeValidan {
+        studenti.clear();
+        try (BufferedReader reader = new BufferedReader(new FileReader(nazivFajla))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] podaci = line.split(",");
+                int indeks = Integer.parseInt(podaci[0]);
+                String prezime = podaci[1];
+                String ime = podaci[2];
+                double prosek = Double.parseDouble(podaci[3]);
+                studenti.add(new Student(ime, prezime, prosek, indeks));
+            }
+        }
+    }
+
+    public Student nadjiNajboljegStudenta() {
+        return Collections.max(studenti, Comparator.comparingDouble(Student::getProsek));
+    }
+}
+
+package treci;
+
+public class Main {
+    public static void main(String[] args) {
+        try {
+            BazaStudenata baza = new BazaStudenata();
+
+            Student s1 = new Student("Ana", "Anic", 9.2, 1234);
+            Student s2 = new Student("Marko", "Markovic", 8.5, 2345);
+
+            baza.dodajStudenta(s1);
+            baza.dodajStudenta(s2);
+
+            baza.sacuvajUFajl("studenti.txt");
+
+            baza.ucitajIzFajla("studenti.txt");
+
+            System.out.println("Najbolji student: " + baza.nadjiNajboljegStudenta());
+
+        } catch (Exception e) {
+            System.out.println("Greška: " + e.getMessage());
+        }
+    }
+}
+
+
+package treci;
+
+public class ProsekNijeValidan extends Exception {
+  public ProsekNijeValidan(String poruka) {
+    super(poruka);
+  }
+}
+
+
+package treci;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class BazaStudenataTest {
+
+    @Test
+    public void testDodajStudenta() throws ProsekNijeValidan {
+        BazaStudenata baza = new BazaStudenata();
+        Student s = new Student("Ana", "Anic", 9.0, 123);
+        baza.dodajStudenta(s);
+        assertEquals(s, baza.nadjiNajboljegStudenta());
+    }
+
+    @Test
+    public void testProsekNijeValidan() {
+        assertThrows(ProsekNijeValidan.class, () -> {
+            new Student("Pera", "Peric", 5.5, 222);
+        });
+    }
+}
+
